@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استادی ویستا ایران - دریافت ویزای دانشجویی</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: #E6E6E6;
+            color: #333333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: #0A1F44;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            border-bottom: 4px solid #FFD43B;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: #FFFFFF;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            width: auto;
+        }
+
+        .logo:hover {
+            transform: rotate(-5deg) scale(1.05);
+        }
+
+        .logo span {
+            color: #FFD43B;
+        }
+
+        .logo-icon {
+            margin-left: 10px;
+            width: 40px;
+            height: 40px;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 25px;
+        }
+
+        .nav-links a {
+            color: #FFFFFF;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 18px;
+            position: relative;
+            padding: 8px 15px;
+            border-radius: 30px;
+        }
+
+        .nav-links a:hover {
+            background: #3FA9F5;
+            color: #FFFFFF;
+            transform: translateY(-3px);
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #FFFFFF;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            border: 4px dashed #4ecdc4;
+            text-align: center;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            line-height: 1.3;
+            color: #2C1A4D;
+        }
+
+        .hero h1 span {
+            color: #FFD43B;
+            text-decoration: underline;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #333333;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 35px;
+            background: #3AB54A;
+            color: #FFFFFF;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            border: 3px solid #3AB54A;
+            font-size: 1.2rem;
+            box-shadow: 0 8px 20px rgba(58, 181, 74, 0.4);
+            margin: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            background: #3FA9F5;
+            color: #FFFFFF;
+            border-color: #3FA9F5;
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 25px rgba(63, 169, 245, 0.6);
+        }
+
+        .btn:active {
+            transform: translateY(0) scale(0.95);
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 5px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.5);
+            opacity: 0;
+            border-radius: 100%;
+            transform: scale(1, 1) translate(-50%);
+            transform-origin: 50% 50%;
+        }
+
+        .btn:focus:not(:active)::after {
+            animation: ripple 1s ease-out;
+        }
+
+        @keyframes ripple {
+            0% {
+                transform: scale(0, 0);
+                opacity: 0.5;
+            }
+            100% {
+                transform: scale(50, 50);
+                opacity: 0;
+            }
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #3AB54A;
+            border-color: #3AB54A;
+        }
+
+        .btn-outline:hover {
+            background: #3FA9F5;
+            color: #FFFFFF;
+        }
+
+        /* Form Container at Top - Larger Size */
+        .top-form-container {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 40px;
+            border: 3px dashed #3AB54A;
+            margin: 10px auto 50px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            max-width: 1000px;
+        }
+
+        .top-form-container h3 {
+            color: #2C1A4D;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 2rem;
+        }
+
+        .top-iframe-container {
+            width: 100%;
+            height: 700px; /* Increased height */
+            border-radius: 15px;
+            overflow: hidden;
+            border: 3px solid #3AB54A;
+        }
+
+        .top-iframe-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Services Section */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: #2C1A4D;
+            position: relative;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 6px;
+            background: #FFD43B;
+            border-radius: 3px;
+        }
+
+        .section-title p {
+            color: #333333;
+            max-width: 700px;
+            margin: 20px auto 0;
+            font-size: 1.2rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            border: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+            margin: 0 auto;
+            max-width: 350px;
+        }
+
+        .service-card:hover {
+            transform: translateY(-15px) rotate(2deg);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+            border-color: #FFD43B;
+        }
+
+        .service-icon {
+            font-size: 3.5rem;
+            color: #FFD43B;
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+            background: rgba(255, 212, 59, 0.3);
+            width: 100px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.2) rotate(15deg);
+            background: rgba(255, 212, 59, 0.5);
+        }
+
+        .service-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: #2C1A4D;
+        }
+
+        .service-card p {
+            color: #333333;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            padding: 80px 0;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 25px;
+            margin: 50px 0;
+        }
+
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            height: 250px;
+            position: relative;
+            margin: 0 auto;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* About Section */
+        .about {
+            background: rgba(255, 255, 255, 0.9);
+            position: relative;
+            overflow: hidden;
+            border-radius: 25px;
+            margin: 50px 0;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            border: 4px dashed #FFD43B;
+            padding: 50px;
+        }
+
+        .about-content {
+            text-align: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #2C1A4D;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: #333333;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        /* FAQ Section */
+        .faq {
+            padding: 80px 0;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 25px;
+            margin: 50px 0;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            margin-bottom: 20px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 2px solid #FFD43B;
+        }
+
+        .faq-question {
+            font-weight: 700;
+            color: #2C1A4D;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .faq-answer {
+            color: #333333;
+            line-height: 1.7;
+        }
+
+        /* Fun Facts */
+        .fun-facts {
+            background: #0A1F44;
+            padding: 60px 0;
+            text-align: center;
+            margin: 50px 0;
+            border-radius: 25px;
+            color: #FFFFFF;
+        }
+
+        .facts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        .fact-item {
+            padding: 20px;
+        }
+
+        .fact-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #FFD43B;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .fact-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #FFFFFF;
+        }
+
+        /* Footer */
+        footer {
+            background: #0A1F44;
+            color: #FFFFFF;
+            padding: 50px 0 20px;
+            border-top: 5px dashed #FFD43B;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .footer-column h4 {
+            color: #FFFFFF;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 4px;
+            background: #FFD43B;
+            border-radius: 2px;
+        }
+
+        .footer-column p, .footer-column li {
+            color: #FFFFFF;
+            margin-bottom: 10px;
+            list-style: none;
+        }
+
+        .footer-column a {
+            color: #FFFFFF;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-column a:hover {
+            color: #3FA9F5;
+            text-decoration: underline;
+            padding-right: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: #FFD43B;
+            border-radius: 50%;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+            color: #fff;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .social-links a:hover {
+            background: #3AB54A;
+            transform: translateY(-8px) rotate(15deg);
+            box-shadow: 0 10px 20px rgba(58, 181, 74, 0.4);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #FFFFFF;
+            font-size: 1rem;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .floating {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+        }
+            .banner-image {
+                width: 100%;
+                margin-top: 50px;
+            }
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                right: -100%;
+                flex-direction: column;
+                background: #0A1F44;
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                padding: 20px 0;
+                box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+                border-radius: 0 0 20px 20px;
+                z-index: 999;
+            }
+            
+            .nav-links.active {
+                right: 0;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .nav-links a {
+                color: #FFFFFF;
+                font-size: 1.2rem;
+                padding: 12px 20px;
+                display: block;
+            }
+            
+            .mobile-menu {
+                display: block;
+                z-index: 1001;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .hero-content {
+                padding: 25px;
+            }
+            
+            .btn {
+                display: block;
+                margin: 10px;
+                text-align: center;
+                width: 80%;
+            }
+            
+            .btn-outline {
+                margin-left: 0;
+            }
+            
+            .about-content {
+                padding: 30px 20px;
+            }
+            
+            .section {
+                padding: 60px 0;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+                justify-items: center;
+            }
+            
+            .service-card {
+                max-width: 100%;
+            }
+            
+            .fact-number {
+                font-size: 2.5rem;
+            }
+            
+            .gallery-item {
+                height: 200px;
+            }
+            
+            .top-iframe-container {
+                height: 600px;
+            }
+            
+            .top-form-container {
+                padding: 5px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .service-card {
+                padding: 20px;
+            }
+            
+            .fact-number {
+                font-size: 2rem;
+            }
+            
+            .gallery-item {
+                height: 150px;
+            }
+            
+            .top-iframe-container {
+                height: 500px;
+            }
+            
+            .social-links a {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+            
+            .top-form-container h3 {
+                font-size: 1.5rem;
+            }
+
+            /* Banner Styles */
+            .banner-section {
+                width: 100%;
+                text-align: center;
+                padding: 20px 0;
+                margin-top: 80px; /* Height of header to ensure it appears below */
+            }
+
+            .banner-image {
+                width: 30%;
+                height: auto;
+                display: block;
+                margin: 0 auto;
+                max-width: 100%;
+            }
+
+            @media (max-width: 768px) {
+                .banner-section {
+                    padding: 10px 0;
+                    margin-top: 70px; /* Adjust for mobile header height */
+                }
+
+                .banner-image {
+                    width: 100%;
+                }
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">
+                    <span>استادی ویستا ایران</span>
+                    <img src="https://i.ibb.co/KPFQLC0/Asset1-1-removebg-preview.png" alt="Logo" class="logo-icon" style="width: 40px; height: 40px;">
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#home">خانه</a></li>
+                    <li><a href="#form">فرم مشاوره</a></li>
+                    <li><a href="#services">خدمات</a></li>
+                    <li><a href="#about">درباره ما</a></li>
+                    <li><a href="#faq">سؤالات</a></li>
+                </ul>
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Banner Below Header -->
+    <section class="banner-section">
+        <div class="container">
+            <img src="https://i.ibb.co/nsCRKPLc/vista07-1.png" alt="بنر ویستا" class="banner-image">
+        </div>
+    </section>
+
+
+    <!-- Form Container at Top - Larger Size -->
+    <section class="top-form-container" id="form">
+        <h3>فرم درخواست مشاوره رایگان</h3>
+        <div class="top-iframe-container">
+            <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSffWy6RdYy_MnTfKmD-8mbiUZRKtS_mODMU4pxV5I7PwlbQJg/viewform?embedded=true" width="640" height="1048" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
+        </div>
+    </section>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content floating">
+                <h1>دریافت ویزای <span>دانشجویی</span> با کمترین مدارک</h1>
+                <p>ما کار دریافت ویزای دانشجویی را برای دانشجویان ایرانی در هر نقطه از جهان آسان کرده‌ایم. با اتکا به ارتباط و همکاری نزدیک ما با دانشگاه‌های معتبر خارجی، شما می‌توانید بدون پیچیدگی‌های اداری، به رویاهای تحصیلی خود دست یابید.</p>
+                <div class="hero-btns">
+                    <a href="#services" class="btn">خدمات ما</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>خدمات ما</h2>
+                <p>ما با تیمی متخصص و با تجربه، تمام مراحل دریافت ویزای دانشجویی را برای شما انجام می‌دهیم</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-passport"></i>
+                    </div>
+                    <h3>دریافت پذیرش دانشگاه</h3>
+                    <p>همکاری با دانشگاه‌های معتبر خارجی و کمک به دریافت پذیرش بدون نیاز به مراجعه حضوری</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3>تکمیل مدارک</h3>
+                    <p>راهنمایی و تکمیل تمام مدارک مورد نیاز برای دریافت ویزا با کمترین مدارک ممکن</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3>مشاوره تخصصی</h3>
+                    <p>مشاوره رایگان و تخصصی برای انتخاب بهترین رشته و دانشگاه مطابق با علایق شما</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-plane-departure"></i>
+                    </div>
+                    <h3>همراهی تا پرواز</h3>
+                    <p>همراهی و پشتیبانی کامل تا لحظه پرواز و ورود به دانشگاه مقصد</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="about">
+                <div class="about-content">
+                    <h2>درباره ما</h2>
+                    <p>آیا بدنبال ادامه تحصیل در خارج از کشور هستید؟ در استادی ویستا ایران، ما کار دریافت ویزای دانشجویی را برای دانشجویان ایرانی در هر نقطه از جهان، آسان کرده‌ایم. ما فقط نقش راهنما را نداریم، بلکه همه مراحل پیچیده و اداری را بجای شما انجام می‌دهیم. با اتکا به ارتباط و همکاری نزدیک ما با مراجع مهاجرتی کشورهای مختلف، مسیر شما با اطمینان بیشتری پیش خواهد رفت. از تکمیل دقیق فرم‌ها گرفته تا ارسال درخواست از طرف شما، در تمام مسیر با شما هستیم. روند اخذ ویزا با ما، سریع، روان و بدون استرس خواهد بود. اجازه دهید تا شریک مطمئن شما در مسیر رسیدن به رؤیای تحصیل تان در خارج از کشور باشیم!</p>
+                    <a href="#form" class="btn">درخواست مشاوره رایگان</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <div class="section-title">
+                <h2>سؤالات و پاسخ‌ها</h2>
+            </div>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">سؤال: خدمات شما شامل چه مواردی می‌شوند؟</div>
+                    <div class="faq-answer">پاسخ: راهنمایی کامل در روند ویزای دانشجویی؛ از تکمیل فرمها گرفته تا ارسال و پیگیری.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">سؤال: آیا بررسی اولیه شرایط دریافت ویزا رایگان است؟</div>
+                    <div class="faq-answer">پاسخ: بله، کاملاً رایگان و بدون هیچ تعهدی است.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">سؤال: چگونه می‌توانم مشخصاتم را ارسال کنم؟</div>
+                    <div class="faq-answer">پاسخ: با تکمیل فرم آنلاین و وارد کردن مشخصات شخصی و تحصیلی.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">سؤال: آیا برای درخواستهای دانشگاهی هم کمک می‌کنید؟</div>
+                    <div class="faq-answer">پاسخ: خیر، ما فقط برای ویزای دانشجویی مشاوره می‌دهیم و نه برای درخواستهای دانشگاهی.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">سؤال: روند دریافت ویزا چقدر طول می‌کشد؟</div>
+                    <div class="faq-answer">پاسخ: بسته به کشور مورد نظر، از چند هفته تا چند ماه.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">سؤال: اگر ویزا رد شود چه می‌کنید؟</div>
+                    <div class="faq-answer">پاسخ: راهنمایی برای اعتراض یا درخواست مجدد، بسته به قوانین کشور مورد نظر.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fun Facts -->
+    <section class="fun-facts">
+        <div class="container">
+            <div class="facts-container">
+                <div class="fact-item">
+                    <div class="fact-number">1500+</div>
+                    <div class="fact-text">دانشجوی موفق</div>
+                </div>
+                <div class="fact-item">
+                    <div class="fact-number">50+</div>
+                    <div class="fact-text">کشور همکار</div>
+                </div>
+                <div class="fact-item">
+                    <div class="fact-number">98%</div>
+                    <div class="fact-text">رضایت مشتریان</div>
+                </div>
+                <div class="fact-item">
+                    <div class="fact-number">10+</div>
+                    <div class="fact-text">سال تجربه</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4>استادی ویستا ایران</h4>
+                    <p>ما با تیمی متخصص و با تجربه، تمام مراحل دریافت ویزای دانشجویی را برای شما انجام می‌دهیم.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>خدمات ما</h4>
+                    <ul>
+                        <li><a href="#services">دریافت پذیرش دانشگاه</a></li>
+                        <li><a href="#services">تکمیل مدارک ویزا</a></li>
+                        <li><a href="#services">مشاوره تخصصی</a></li>
+                        <li><a href="#services">همراهی تا پرواز</a></li>
+                        <li><a href="#services">آمادگی قبل از سفر</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>لینک‌های مفید</h4>
+                    <ul>
+                        <li><a href="#home">خانه</a></li>
+                        <li><a href="#form">فرم مشاوره</a></li>
+                        <li><a href="#services">خدمات</a></li>
+                        <li><a href="#about">درباره ما</a></li>
+                        <li><a href="#faq">سؤالات</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 استادی ویستا ایران. تمامی حقوق محفوظ است.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                navLinks.classList.remove('active');
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            header.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Add animation to elements when they come into view
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.service-card, .about, .gallery-item, .faq-item').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
